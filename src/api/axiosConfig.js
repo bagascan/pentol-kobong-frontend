@@ -1,9 +1,9 @@
 import axios from 'axios';
 
 const API_URL =
-  import.meta.env.MODE === 'production'
-    ? 'https://60c8f364-ede3-46f3-bdc5-eb369a5125ee-00-2hm7qr1hutgxs.pike.replit.dev/api' // URL backend produksi di Replit
-    : '/api'; // gunakan proxy saat development
+  import.meta.env.VITE_API_URL || '/api';
+// Jika VITE_API_URL ada (di produksi/Vercel), gunakan itu.
+// Jika tidak, gunakan proxy '/api' (untuk development lokal).
 
 // Buat instance axios
 const api = axios.create({

@@ -85,7 +85,7 @@ function Login() {
         <img src="/logo.png" alt="Logo Pentol Kobong" style={logoStyle} />
 
         <div style={formContentStyle}>
-          <h1 style={{ color: '#333', margin: 0, marginBottom: '0.5rem' }}>PENTOL KOBONG</h1>
+          <h1 style={{ color: '#333', margin: 0, marginBottom: '0.5rem' }}>PENTOL KOBONG MAS YUN</h1>
           <p style={{ color: '#666', marginTop: 0, marginBottom: '2rem' }}>Silakan masuk untuk melanjutkan</p>
           
           {message && <p style={{ color: 'red', backgroundColor: '#ffebee', padding: '0.5rem', borderRadius: '4px' }}>{message}</p>}
