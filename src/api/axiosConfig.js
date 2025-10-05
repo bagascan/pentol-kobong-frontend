@@ -1,9 +1,17 @@
 import axios from 'axios';
 
-const API_URL =
-  import.meta.env.VITE_API_URL || '/api';
-// Jika VITE_API_URL ada (di produksi/Vercel), gunakan itu.
-// Jika tidak, gunakan proxy '/api' (untuk development lokal).
+let API_URL;
+
+if (import.meta.env.PROD) {
+  // Di lingkungan produksi (Vercel), VITE_API_URL wajib ada.
+  API_URL = import.meta.env.VITE_API_URL;
+  if (!API_URL) {
+    console.error("FATAL ERROR: VITE_API_URL environment variable is not set in production!");
+  }
+} else {
+  // Di lingkungan development, gunakan proxy.
+  API_URL = '/api';
+}
 
 // Buat instance axios
 const api = axios.create({
