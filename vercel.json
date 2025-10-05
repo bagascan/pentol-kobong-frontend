@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/((?!api|sw.js|logo.png|logo-192.png|logo-512.png|screenshots/.*|manifest.webmanifest|_vite|assets/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
