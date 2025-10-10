@@ -9,12 +9,10 @@ function Login() {
   });
   const [message, setMessage] = useState('');
   const [startAnimation, setStartAnimation] = useState(false);
+  const [isRedirecting, setIsRedirecting] = useState(true); // State baru untuk mengelola pengalihan
   const navigate = useNavigate();
 
   const { email, password } = formData;
-
-  // Cek status login di luar useEffect untuk keputusan render yang lebih cepat
-  const user = JSON.parse(localStorage.getItem('user'));
 
   const onChange = (e) => {
     setFormData((prevState) => ({ ...prevState,
@@ -26,15 +24,17 @@ function Login() {
     const user = JSON.parse(localStorage.getItem('user'));
     if (user) {
       // Jika user sudah ada, langsung navigasi
+      setIsRedirecting(true); // Tampilkan pesan "Mengalihkan..."
       navigate(user.role === 'owner' ? '/dashboard' : '/kasir');
     } else {
       // Jika tidak ada user, baru jalankan animasi untuk form login
+      setIsRedirecting(false); // Sembunyikan pesan dan tampilkan form
       const timer = setTimeout(() => {
         setStartAnimation(true);
       }, 100); // Delay singkat untuk memastikan render awal selesai
       return () => clearTimeout(timer); // Cleanup timer
     }
-  }, [navigate]);
+  }, [navigate]); // Dependensi tetap
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -76,9 +76,9 @@ function Login() {
     transition: 'opacity 0.6s ease-out 0.4s, transform 0.6s ease-out 0.4s', // Animasi fade-in dan slide-up dengan delay
   };
 
-  // Jika user sudah login, jangan render apapun (atau tampilkan loading) untuk mencegah kedipan.
-  if (user) {
-    return null; // Atau <p>Mengalihkan...</p>
+  // Tampilkan pesan loading saat memeriksa status login atau saat mengalihkan
+  if (isRedirecting) {
+    return <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', backgroundColor: '#ff4500', color: 'white', fontSize: '1.2rem' }}>Mengalihkan...</div>;
   }
 
   return (
