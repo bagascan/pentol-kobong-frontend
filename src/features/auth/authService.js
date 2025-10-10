@@ -16,6 +16,8 @@ const login = async (userData) => {
   if (response.data) {
     // Simpan data user (termasuk token) ke localStorage
     localStorage.setItem('user', JSON.stringify(response.data));
+    // Kirim event untuk memberitahu komponen lain (seperti Header/Context) bahwa login berhasil
+    window.dispatchEvent(new Event('authChange'));
   }
 
   return response.data;
@@ -25,6 +27,10 @@ const login = async (userData) => {
 const logout = () => {
   // Hapus data user dari localStorage
   localStorage.removeItem('user');
+  // Hapus juga data outlet yang aktif agar tidak terbawa ke sesi user lain
+  localStorage.removeItem('activeOutlet');
+  // Kirim event untuk memberitahu komponen lain bahwa logout telah terjadi
+  window.dispatchEvent(new Event('authChange'));
 };
 
 // --- Fungsi Khusus Owner ---

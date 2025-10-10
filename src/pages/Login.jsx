@@ -10,6 +10,7 @@ function Login() {
   const [message, setMessage] = useState('');
   const [startAnimation, setStartAnimation] = useState(false);
   const [isRedirecting, setIsRedirecting] = useState(true); // State baru untuk mengelola pengalihan
+  const [isLoading, setIsLoading] = useState(false); // State untuk loading saat submit
   const navigate = useNavigate();
 
   const { email, password } = formData;
@@ -22,7 +23,7 @@ function Login() {
 
   useEffect(() => {
     const user = JSON.parse(localStorage.getItem('user'));
-    if (user) {
+    if (user ) {
       // Jika user sudah ada, langsung navigasi
       setIsRedirecting(true); // Tampilkan pesan "Mengalihkan..."
       navigate(user.role === 'owner' ? '/dashboard' : '/kasir');
@@ -38,6 +39,8 @@ function Login() {
 
   const onSubmit = async (e) => {
     e.preventDefault();
+    setIsLoading(true); // Mulai loading
+    setMessage(''); // Bersihkan pesan error sebelumnya
 
     const userData = {
       email,
@@ -58,6 +61,7 @@ function Login() {
     } catch (error) {
       const errorMessage = error.response?.data?.message || 'Terjadi kesalahan saat login';
       setMessage(errorMessage);
+      setIsLoading(false); // Hentikan loading jika error
     }
   };
 
@@ -117,10 +121,11 @@ function Login() {
             </div>
             <div>
               <button 
-                type="submit" 
-                style={{ width: '100%', padding: '1rem', border: 'none', borderRadius: '8px', backgroundColor: '#ff4500', color: 'white', fontSize: '1rem', fontWeight: 'bold', cursor: 'pointer' }}
+                type="submit"
+                disabled={isLoading}
+                style={{ width: '100%', padding: '1rem', border: 'none', borderRadius: '8px', backgroundColor: '#ff4500', color: 'white', fontSize: '1rem', fontWeight: 'bold', cursor: isLoading ? 'not-allowed' : 'pointer', opacity: isLoading ? 0.7 : 1 }}
               >
-                Login
+                {isLoading ? 'Memproses...' : 'Login'}
               </button>
             </div>
           </form>
