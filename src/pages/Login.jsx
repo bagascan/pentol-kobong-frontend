@@ -46,12 +46,14 @@ function Login() {
 
     try {
       const user = await authService.login(userData);
-      // Arahkan pengguna berdasarkan peran mereka
-      if (user.role === 'owner') {
-        navigate('/dashboard');
+      // PERBAIKAN: Pastikan user dan user.role ada sebelum navigasi
+      if (user && user.role) {
+        const destination = user.role === 'owner' ? '/dashboard' : '/kasir';
+        navigate(destination);
       } else {
-        // Nanti kita akan buat halaman kasir ini
-        navigate('/kasir');
+        // Jika peran tidak ditemukan setelah login, ini adalah kondisi error
+        setMessage('Login berhasil, tetapi peran pengguna tidak ditemukan. Hubungi administrator.');
+        // Jangan navigasi, biarkan pengguna di halaman login
       }
     } catch (error) {
       const errorMessage = error.response?.data?.message || 'Terjadi kesalahan saat login';

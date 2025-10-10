@@ -3,7 +3,7 @@ const getImageUrl = (imagePath) => {
   // Jika tidak ada, default ke string kosong agar tidak error.
   const backendBaseUrl = import.meta.env.VITE_BACKEND_BASE_URL || '';
 
-  if (!imagePath) {
+  if (typeof imagePath !== 'string' || !imagePath) {
     return ''; // Kembalikan string kosong jika path gambar tidak ada
   }
 
