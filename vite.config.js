@@ -61,9 +61,9 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: 'https://60c8f364-ede3-46f3-bdc5-eb369a5125ee-00-2hm7qr1hutgxs.pike.replit.dev',
+        target: 'https://pentol-kobong-backend.vercel.app',
         changeOrigin: true,
-        secure: false,
+        secure: true, // Ubah ke true karena targetnya adalah https yang valid
       },
     },
   },
